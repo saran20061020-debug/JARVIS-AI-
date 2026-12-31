@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "CloudUserProfile": {
+      "title": "CloudUserProfile",
+      "description": "Private per-user assistant settings and sync preferences owned exclusively by the authenticated Google account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching the parent path segment."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Preferred name JARVIS uses to address the user (max 80 chars)."
+        },
+        "voiceTone": {
+          "type": "string",
+          "enum": ["NATURAL_MALE", "WARM_FEMALE", "CRISP_NEUTRAL"],
+          "description": "Selected assistant voice profile."
+        },
+        "preferredVoiceName": {
+          "type": "string",
+          "description": "Optional device TTS voice identifier (max 120 chars)."
+        },
+        "friendlyLevel": {
+          "type": "number",
+          "description": "Personality friendliness slider value between 0.0 and 1.0."
+        },
+        "formalLevel": {
+          "type": "number",
+          "description": "Personality formality slider value between 0.0 and 1.0."
+        },
+        "creativeLevel": {
+          "type": "number",
+          "description": "Personality creativity slider value between 0.0 and 1.0."
+        },
+        "ttsEnabled": {
+          "type": "boolean",
+          "description": "Whether spoken AI replies are enabled."
+        },
+        "wakeWordEnabled": {
+          "type": "boolean",
+          "description": "Whether Hey Jarvis wake word is enabled."
+        },
+        "backgroundWakeEnabled": {
+          "type": "boolean",
+          "description": "Whether background wake monitoring is enabled."
+        },
+        "offlineOnlyMode": {
+          "type": "boolean",
+          "description": "Whether cloud AI routing is disabled."
+        },
+        "interestTech": {
+          "type": "boolean",
+          "description": "Personalization flag for tech topics."
+        },
+        "interestProductivity": {
+          "type": "boolean",
+          "description": "Personalization flag for productivity topics."
+        },
+        "dailyRoutineOptimization": {
+          "type": "boolean",
+          "description": "Personalization flag for daily routine tips."
+        },
+        "connectedApps": {
+          "type": "array",
+          "description": "Bounded list (max 20) of connected app IDs."
+        },
+        "autoCloudSync": {
+          "type": "boolean",
+          "description": "Whether automatic cloud backup is enabled for this account."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written once via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "voiceTone",
+        "friendlyLevel",
+        "formalLevel",
+        "creativeLevel",
+        "ttsEnabled",
+        "wakeWordEnabled",
+        "backgroundWakeEnabled",
+        "offlineOnlyMode",
+        "interestTech",
+        "interestProductivity",
+        "dailyRoutineOptimization",
+        "connectedApps",
+        "autoCloudSync",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudNote": {
+      "title": "CloudNote",
+      "description": "Private user note synced securely under the owner's account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Note title (1-160 chars)."
+        },
+        "body": {
+          "type": "string",
+          "description": "Note body content (0-4000 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Note category label (1-40 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "body", "category", "createdAt", "updatedAt"]
+    },
+    "CloudReminder": {
+      "title": "CloudReminder",
+      "description": "Private user reminder synced securely under the owner's account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Reminder label (1-200 chars)."
+        },
+        "triggerAtMillis": {
+          "type": "integer",
+          "description": "Scheduled epoch timestamp in milliseconds (>= 0)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the reminder has been completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "triggerAtMillis", "completed", "createdAt", "updatedAt"]
+    },
+    "CloudTask": {
+      "title": "CloudTask",
+      "description": "Private user task synced securely under the owner's account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task description (1-200 chars)."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["HIGH", "NORMAL", "LOW"],
+          "description": "Task priority level."
+        },
+        "done": {
+          "type": "boolean",
+          "description": "Whether the task is finished."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "priority", "done", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CloudUserProfile" },
+      "description": "Private assistant profile and preferences for the signed-in Google user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CloudNote" },
+      "description": "Private notes collection owned by userId."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/CloudReminder" },
+      "description": "Private reminders collection owned by userId."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CloudTask" },
+      "description": "Private tasks collection owned by userId."
+    }
+  }
+}

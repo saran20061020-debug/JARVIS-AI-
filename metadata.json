@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS",
+  "description": "Futuristic AI assistant with Cloud AI + Offline command routing, voice commands, speech responses, personal notes, reminders, and smart app launcher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
